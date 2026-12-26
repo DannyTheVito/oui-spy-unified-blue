@@ -39,7 +39,7 @@ void main() {
     for (final root in ['lib/features', 'lib/widgets']) {
       for (final f in Directory(root).listSync(recursive: true).whereType<File>()) {
         if (!f.path.endsWith('.dart')) continue;
-        final rel = f.path.substring('lib/'.length);
+        final rel = f.path.replaceAll(r'\', '/').substring('lib/'.length);
         final allow = _lineAllow[rel] ?? const <String>{};
         final lines = f.readAsLinesSync();
         for (var i = 0; i < lines.length; i++) {

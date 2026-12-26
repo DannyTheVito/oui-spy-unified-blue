@@ -28,7 +28,7 @@ void main() {
     log.add(_r(DateTime(2026, 1, 9, 23, 59, 50)));
     log.add(_r(DateTime(2026, 1, 10, 0, 0, 10), lat: 10.1));
     await log.flush();
-    expect(dir.listSync().map((f) => f.path.split('/').last).toSet(),
+    expect(dir.listSync().map((f) => f.uri.pathSegments.last).toSet(),
         {'2026-01-09.jsonl', '2026-01-10.jsonl'});
     final rows = await make().query();
     expect(rows.map((r) => r.lat), [10.0, 10.1]);
