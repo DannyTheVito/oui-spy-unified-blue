@@ -2806,6 +2806,10 @@ void meshEnable(const MeshConfig* cfg) {
 }
 
 void meshEnableEx(const MeshConfig* cfg, bool sendInvite) {
+#ifdef OUISPY_NO_MESH
+    Serial.println("[MESH] enable refused: mesh is disabled in this build");
+    return;
+#endif
     if (enowHubActive()) {
         Serial.println("[MESH] enable refused — ESP-NOW hub is running");
         return;
