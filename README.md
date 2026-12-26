@@ -131,8 +131,7 @@ The app, and for full detection at least one ESP32 board.
 1. **Flash a board** from the [web flasher](https://dannythevito.github.io/oui-spy-unified-blue/) in Chrome or Edge.
    - Pick your board's **(node)** entry.
    - In a mesh, pick **(manager)** for the one board your phone connects to.
-2. **Install the app:** [Android / macOS](https://github.com/DannyTheVito/oui-spy-unified-blue/releases/latest). For iPhone, [build it from source](#build).
-   - The macOS release zip isn't notarized, so Gatekeeper blocks its first launch.
+2. **Install the app:** [Android](https://github.com/DannyTheVito/oui-spy-unified-blue/releases/latest). For iPhone and macOS, [build it from source](#build).
 3. **Open the app** and grant each permission.
 4. **Connect your hardware** (below).
 
@@ -1005,9 +1004,8 @@ Settings → About → **Check for update**. **Check at launch** is off by defau
 
 - Only signed releases install. The file's SHA-256 is checked.
 - Android: **Install** opens the system installer.
-- macOS: **Save to Downloads**, then replace the app.
-- iOS: no published build. Rebuild from source to update.
-- Maintainers: `python3 sign_ota.py release <apk> <macos zip>` signs, `python3 sign_ota.py verify-release <folder>` checks.
+- iPhone and macOS: no published build. Rebuild from source to update.
+- Maintainers: `python3 sign_ota.py release <apk>` signs, `python3 sign_ota.py verify-release <folder>` checks.
 
 ### Firmware updates
 
