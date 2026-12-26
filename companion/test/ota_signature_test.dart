@@ -10,8 +10,8 @@ import 'package:oui_spy/core/ota/ota_signature.dart';
 const _vectorHex =
     'e94f55492d535059204f5441207369676e6174757265207465737420766563746f72'
     '4f534731'
-    'eae9e4fb1aef65685986409063208637485a8155061dc7e6910d9e9e325fd234'
-    '2c60eb86895c1f4e91c925c52944aaac1209bedbd56bb82a1a2d1c18e89a8bd0';
+    '163c5f16034d5cd0b825a37bf808f3d4a79d0647e504406c2b92671c3e2330d4'
+    'f987d54a616573677eb665ca43997a16ac66fa56ad0ee2a7cdf371ef19e974c0';
 
 Uint8List _vector() {
   final out = Uint8List(_vectorHex.length ~/ 2);
