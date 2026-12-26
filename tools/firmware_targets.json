@@ -1,0 +1,16 @@
+[
+  {"env": "v3_app_controlled", "role": "node", "board": "xiao_s3"},
+  {"env": "v3_app_controlled_s3_devkitc", "role": "node", "board": "s3_devkitc"},
+  {"env": "v3_app_controlled_tdongle_s3", "role": "node", "board": "tdongle_s3"},
+  {"env": "v3_app_controlled_c5", "role": "node", "board": "xiao_c5"},
+  {"env": "v3_app_controlled_tdongle_c5", "role": "node", "board": "tdongle_c5"},
+  {"env": "v3_app_controlled_stickc", "role": "node", "board": "stickc"},
+  {"env": "v3_app_controlled_stickc_plus", "role": "node", "board": "stickc_plus"},
+  {"env": "v3_app_controlled_stickc_plus2", "role": "node", "board": "stickc_plus2"},
+  {"env": "v3_node_manager_wroom", "role": "mgr", "board": "wroom"},
+  {"env": "v3_node_manager_xiao_c3", "role": "mgr", "board": "xiao_c3"},
+  {"env": "v3_node_manager_s3", "role": "mgr", "board": "xiao_s3"},
+  {"env": "v3_node_manager_s3_devkitc", "role": "mgr", "board": "s3_devkitc"},
+  {"env": "v3_node_manager_c5", "role": "mgr", "board": "xiao_c5"},
+  {"env": "v3_app_controlled_s3_devkitc_nomesh", "role": "node", "board": "s3_devkitc_nomesh", "published": false}
+]

@@ -1,18 +1,30 @@
-name: Build Firmware & Create Release
+# Firmware leaves here unsigned. The signing key never goes on GitHub: download the
+# artifacts and run tools/firmware_release.py on your own computer.
+name: Build Firmware
 
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      boards:
+        description: Which boards to build
+        type: choice
+        default: freenove
+        options: [freenove, xiao_c5, all]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   version-check:
     name: Version consistency
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+      version: ${{ steps.targets.outputs.version }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -44,66 +56,21 @@ jobs:
           [ $rc -eq 0 ] && echo "all version sources = $V"
           exit $rc
 
+      - name: Pick boards
+        id: targets
+        env:
+          BOARDS: ${{ inputs.boards || 'all' }}
+        run: python3 tools/firmware_release.py matrix "$BOARDS" >> "$GITHUB_OUTPUT"
+
   build-firmware:
     name: Firmware (${{ matrix.role }}-${{ matrix.board }})
     needs: [version-check]
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - env: v3_app_controlled
-            role: node
-            board: xiao_s3
-            chip: esp32s3
-          - env: v3_app_controlled_s3_devkitc
-            role: node
-            board: s3_devkitc
-            chip: esp32s3
-          - env: v3_app_controlled_tdongle_s3
-            role: node
-            board: tdongle_s3
-            chip: esp32s3
-          - env: v3_app_controlled_c5
-            role: node
-            board: xiao_c5
-            chip: esp32c5
-          - env: v3_app_controlled_tdongle_c5
-            role: node
-            board: tdongle_c5
-            chip: esp32c5
-          - env: v3_app_controlled_stickc
-            role: node
-            board: stickc
-            chip: esp32
-          - env: v3_app_controlled_stickc_plus
-            role: node
-            board: stickc_plus
-            chip: esp32
-          - env: v3_app_controlled_stickc_plus2
-            role: node
-            board: stickc_plus2
-            chip: esp32
-          - env: v3_node_manager_wroom
-            role: mgr
-            board: wroom
-            chip: esp32
-          - env: v3_node_manager_xiao_c3
-            role: mgr
-            board: xiao_c3
-            chip: esp32c3
-          - env: v3_node_manager_s3
-            role: mgr
-            board: xiao_s3
-            chip: esp32s3
-          - env: v3_node_manager_s3_devkitc
-            role: mgr
-            board: s3_devkitc
-            chip: esp32s3
-          - env: v3_node_manager_c5
-            role: mgr
-            board: xiao_c5
-            chip: esp32c5
+        include: ${{ fromJSON(needs.version-check.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -127,129 +94,39 @@ jobs:
         run: pio run -e ${{ matrix.env }}
 
       - name: Package firmware
-        env:
-          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
         run: |
-          if [ -z "$OTA_SIGNING_KEY" ]; then
-            echo "::error::repository secret OTA_SIGNING_KEY is not set; boards and the app refuse unsigned firmware"
-            exit 1
-          fi
-          VERSION="${GITHUB_REF_NAME:-dev}"
+          VERSION="${{ needs.version-check.outputs.version }}"
           ROLE="${{ matrix.role }}"
           BOARD="${{ matrix.board }}"
           ENV="${{ matrix.env }}"
           STEM="oui-spy-${ROLE}-${BOARD}-${VERSION}"
           mkdir -p dist
           cp ".pio/build/${ENV}/firmware.bin"   "dist/${STEM}.bin"
-          KEY="${RUNNER_TEMP}/ota_signing_key.pem"
-          (umask 077 && printf '%s\n' "$OTA_SIGNING_KEY" > "$KEY")
-          python3 sign_ota.py sign --key "$KEY" "dist/${STEM}.bin"
-          rm -f "$KEY"
-          python3 sign_ota.py verify "dist/${STEM}.bin"
           cp ".pio/build/${ENV}/bootloader.bin" "dist/${STEM}-bootloader.bin"
           cp ".pio/build/${ENV}/partitions.bin" "dist/${STEM}-partitions.bin"
           BOOT_APP0=$(find ~/.platformio -name "boot_app0.bin" -path "*/partitions/*" | head -1)
           cp "$BOOT_APP0" "dist/${STEM}-boot_app0.bin"
-          (cd dist && tar czf "../${STEM}-usb.tar.gz" \
-            "${STEM}-bootloader.bin" "${STEM}-partitions.bin" "${STEM}.bin" "${STEM}-boot_app0.bin")
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: firmware-${{ matrix.role }}-${{ matrix.board }}
-          path: |
-            dist/oui-spy-*.bin
-            oui-spy-*-usb.tar.gz
-
-  publish-flasher:
-    name: Refresh web flasher bins
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-firmware]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: companion
-
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          path: artifacts
-          pattern: firmware-*
-          merge-multiple: true
-
-      - name: Copy release bins into docs/firmware
-        run: |
-          VERSION="${GITHUB_REF_NAME}"
-          : > "${RUNNER_TEMP}/targets.txt"
-          for pair in node:xiao_s3 node:s3_devkitc node:xiao_c5 \
-                      node:tdongle_s3 node:tdongle_c5 \
-                      node:stickc node:stickc_plus node:stickc_plus2 \
-                      mgr:xiao_s3 mgr:s3_devkitc mgr:xiao_c3 mgr:wroom mgr:xiao_c5; do
-            ROLE="${pair%%:*}"; BOARD="${pair##*:}"
-            STEM="oui-spy-${ROLE}-${BOARD}-${VERSION}"
-            DEST="docs/firmware/${ROLE}-${BOARD}"
-            mkdir -p "$DEST"
-            for part in "":firmware "-bootloader":bootloader "-partitions":partitions "-boot_app0":boot_app0; do
-              SUF="${part%%:*}"; OUT="${part##*:}"
-              SRC=$(find artifacts -type f -name "${STEM}${SUF}.bin" | head -1)
-              if [ -z "$SRC" ]; then
-                echo "::error::missing ${STEM}${SUF}.bin"
-                exit 1
-              fi
-              cp "$SRC" "${DEST}/${OUT}.bin"
-            done
-            echo "${ROLE}-${BOARD}" >> "${RUNNER_TEMP}/targets.txt"
-          done
-
-      - name: Commit bins, record version pin, push
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/firmware
-          if git diff --cached --quiet; then
-            echo "flasher bins already current"
-          else
-            git commit -m "chore: web flasher bins ${GITHUB_REF_NAME}"
-          fi
-
-          TAG="${GITHUB_REF_NAME}" SHA="$(git rev-parse HEAD)" \
-          TARGETS="$(tr '\n' ' ' < "${RUNNER_TEMP}/targets.txt")" python3 - <<'PY'
-          import json, os, pathlib
-          p = pathlib.Path('docs/firmware/versions.json')
-          entries = json.loads(p.read_text()) if p.exists() else []
-          version = os.environ['TAG'].lstrip('v')
-          entries = [e for e in entries if e.get('version') != version]
-          entries.insert(0, {
-              'version': version,
-              'ref': os.environ['SHA'],
-              'targets': os.environ['TARGETS'].split(),
-          })
-          p.write_text(json.dumps(entries, indent=2) + '\n')
-          PY
-
-          git add docs/firmware/versions.json
-          if git diff --cached --quiet; then
-            echo "flasher version manifest already current"
-          else
-            git commit -m "chore: flasher version manifest ${GITHUB_REF_NAME}"
-          fi
-          git push origin HEAD:companion
+          path: dist/oui-spy-*.bin
+          if-no-files-found: error
+          retention-days: 14
 
   release:
-    name: Create GitHub Release
+    name: Draft release notes
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build-firmware]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           fetch-depth: 0
-
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          path: artifacts
-          pattern: firmware-*
-          merge-multiple: true
 
       - name: Read changelog from RELEASE_NOTES.md
         id: notes
@@ -297,7 +174,7 @@ jobs:
 
             ### Companion App
 
-            App builds are attached to this release by hand; the workflow uploads firmware only. Attach `release.json` and `release.json.sig` from `python3 sign_ota.py release` too, or the in-app update check refuses this release.
+            Signed firmware and app builds are attached to this release by hand. Attach `release.json` and `release.json.sig` from `python3 sign_ota.py release` too, or the in-app update check refuses this release.
 
             | Platform | File | Instructions |
             |----------|------|--------------|
@@ -311,6 +188,3 @@ jobs:
             - The DeFlock layer is off by default. Turning it on sends the map viewport bounding box to a public Overpass mirror (overpass-api.de, falling back to overpass.private.coffee), which discloses the area you are looking at. Detections never leave the phone.
 
             **Full Changelog**: ${{ github.server_url }}/${{ github.repository }}/compare/${{ steps.notes.outputs.prev }}...${{ github.ref_name }}
-          files: |
-            artifacts/**/*.bin
-            artifacts/**/*.tar.gz

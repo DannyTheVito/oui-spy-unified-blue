@@ -1150,6 +1150,15 @@ cd companion && flutter pub get && flutter build apk --release   # or ipa / maco
 
 Over-the-air updates must be signed with the release key. A USB flash takes any image.
 
+### Build on GitHub
+
+GitHub can build the firmware instead of your computer. The signing key stays with you.
+
+1. **Actions** → **Build Firmware** → **Run workflow**, and pick the boards. A `v*` tag builds all of them.
+2. Download the `firmware-…` artifacts and unpack them into one folder. They are unsigned: fine over USB, refused over the air.
+3. For a full set: `python tools/firmware_release.py import <folder>` checks and signs every image, copies them into `docs/firmware`, and puts release files in `dist/firmware`.
+4. Commit `docs/firmware`, run `python tools/firmware_release.py pin`, then commit `versions.json`.
+
 <sub>[Back to contents](#contents)</sub>
 
 ---
