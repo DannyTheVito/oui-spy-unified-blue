@@ -43,7 +43,7 @@ class AircraftInfo {
     receiveTimeout: const Duration(seconds: 6),
     responseType: ResponseType.json,
     headers: const {
-      'User-Agent': 'OUI-SPY/1 (+https://github.com/lukeswitz/oui-spy-unified-blue)',
+      'User-Agent': 'OUI-SPY/1',
     },
   ));
 

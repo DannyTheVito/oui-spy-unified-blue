@@ -293,7 +293,7 @@ jobs:
             | XIAO ESP32-C3 | mgr  | `oui-spy-mgr-xiao_c3-${{ github.ref_name }}.bin` | `oui-spy-mgr-xiao_c3-${{ github.ref_name }}-usb.tar.gz` |
             | XIAO ESP32-C5 | mgr  | `oui-spy-mgr-xiao_c5-${{ github.ref_name }}.bin` | `oui-spy-mgr-xiao_c5-${{ github.ref_name }}-usb.tar.gz` |
 
-            First-time flash on bare board: extract `*-usb.tar.gz` and use esptool or use the [web flasher](https://lukeswitz.github.io/oui-spy-unified-blue).
+            First-time flash on bare board: extract `*-usb.tar.gz` and use esptool or use the [web flasher](https://dannythevito.github.io/oui-spy-unified-blue).
 
             ### Companion App
 

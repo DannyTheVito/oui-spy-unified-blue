@@ -756,7 +756,7 @@
       { name: 'firmware.bin',    offset: 0x10000 },
     ];
 
-    const RAW_PREFIX = 'https://raw.githubusercontent.com/lukeswitz/oui-spy-unified-blue/';
+    const RAW_PREFIX = 'https://raw.githubusercontent.com/DannyTheVito/oui-spy-unified-blue/';
     const FIRMWARE_BASE_ROOT = RAW_PREFIX + 'companion/docs/firmware/';
     const LATEST_VERSION = document.querySelector('.header .version').textContent.trim().replace(/^v/, '');
 
@@ -819,7 +819,7 @@
     // Optional: pull from latest GitHub release if local docs/firmware/<target>/ missing.
     // Uses asset name convention: oui-spy-{role}-{board}-vX.Y.Z.bin + companion *-usb.tar.gz bundle.
     // Falls back to docs/firmware on 404 (legacy) — keeps offline-friendly path working.
-    const GH_RELEASE_API = 'https://api.github.com/repos/lukeswitz/oui-spy-unified-blue/releases/latest';
+    const GH_RELEASE_API = 'https://api.github.com/repos/DannyTheVito/oui-spy-unified-blue/releases/latest';
     let _releaseAssetsCache = null;
     async function ghReleaseAssets() {
       if (_releaseAssetsCache) return _releaseAssetsCache;

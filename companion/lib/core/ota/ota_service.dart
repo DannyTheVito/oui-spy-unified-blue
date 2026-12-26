@@ -106,7 +106,7 @@ class OtaService {
   final Dio _dio = Dio();
   DateTime? _githubRetryAt;
 
-  static const String githubOwner = 'lukeswitz';
+  static const String githubOwner = 'DannyTheVito';
   static const String githubRepo = 'oui-spy-unified-blue';
   static const String firmwareAssetSuffix = '.bin';
 

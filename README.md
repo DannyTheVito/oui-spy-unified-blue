@@ -2,11 +2,10 @@
 
 <div align="center">
 
-[![Release](https://img.shields.io/github/v/tag/lukeswitz/oui-spy-unified-blue?sort=semver&label=pre-release&color=green)](https://github.com/lukeswitz/oui-spy-unified-blue/releases)
+[![Release](https://img.shields.io/github/v/tag/DannyTheVito/oui-spy-unified-blue?sort=semver&label=pre-release&color=green)](https://github.com/DannyTheVito/oui-spy-unified-blue/releases)
 [![TestFlight](https://img.shields.io/badge/TestFlight-Join-blue.svg?logo=apple)](https://testflight.apple.com/join/5RCKgnJ2)
 ![Platforms](https://img.shields.io/badge/iOS%20%7C%20macOS%20%7C%20Android%20%7C%20Linux-1BA1E2)
 ![Firmware](https://img.shields.io/badge/firmware-ESP32-ff6600)
-[![CodeQL](https://github.com/lukeswitz/oui-spy-unified-blue/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukeswitz/oui-spy-unified-blue/actions/workflows/github-code-scanning/codeql)
 
 ## `OUI-APEX Detection Suite`
 
@@ -22,7 +21,7 @@ _Huge thanks to col.panic for his work and support_
   </tr>
 </table>
 
-<td align="center" width="100%" valign="top"><img width="600" src="https://github.com/lukeswitz/oui-spy-unified-blue/blob/17baa2e368a50316e09f739369073318d7273e78/docs/screenshots/dashboard/overview.jpg"/></td>
+<td align="center" width="100%" valign="top"><img width="600" src="docs/screenshots/dashboard/overview.jpg"/></td>
 
 </div>
 
@@ -35,7 +34,7 @@ _Huge thanks to col.panic for his work and support_
 1. The **firmware** goes on an [OUI-SPY](https://colonelpanic.tech) board or another small ESP32 board. The board does the scanning.
 2. The **app** goes on your phone. It controls the boards, shows what they find, and uploads your wardrives to WiGLE and WDGWars. The phone can also scan by itself, with less detail.
 
-You can also run it without a phone using the [dashboard](https://github.com/lukeswitz/oui-spy-unified-blue/blob/companion/tools/home-dashboard/README.md)
+You can also run it without a phone using the [dashboard](tools/home-dashboard/README.md)
 
 ## Contents
 
@@ -130,10 +129,10 @@ The app, and for full detection at least one ESP32 board.
 
 ## Get started
 
-1. **Flash a board** from the [web flasher](https://lukeswitz.github.io/oui-spy-unified-blue/) in Chrome or Edge.
+1. **Flash a board** from the [web flasher](https://dannythevito.github.io/oui-spy-unified-blue/) in Chrome or Edge.
    - Pick your board's **(node)** entry.
    - In a mesh, pick **(manager)** for the one board your phone connects to.
-2. **Install the app:** [Android / macOS](https://github.com/lukeswitz/oui-spy-unified-blue/releases/latest) or [iOS / macOS TestFlight](https://testflight.apple.com/join/5RCKgnJ2).
+2. **Install the app:** [Android / macOS](https://github.com/DannyTheVito/oui-spy-unified-blue/releases/latest) or [iOS / macOS TestFlight](https://testflight.apple.com/join/5RCKgnJ2).
    - The macOS release zip isn't notarized, so Gatekeeper blocks its first launch. TestFlight builds are notarized.
 3. **Open the app** and grant each permission.
 4. **Connect your hardware** (below).
@@ -1122,7 +1121,7 @@ No analytics or crash reporting. The app only connects when you use a feature be
 | [OpenFreeMap](https://openfreemap.org) styles: Dark (default), Fiord, Liberty, Bright, Positron | A map is on screen | Tile numbers in view | No account or key, no limit. Tiles cached 30 days (≤50 MB). Shows "OpenFreeMap © OpenMapTiles Data from OpenStreetMap". |
 | [USGS The National Map](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map): Satellite (US) | You pick Satellite (US) | Tile numbers in view | Public domain, no account. US only. Tiles cached 7 days (≤200 MB). Enlarges zoom-16 tiles past zoom 16. Shows USGS credit. |
 | [GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) firmware | You tap **Check for Update** (Settings → Node → Firmware) | Nothing about you or your board | UA `oui-spy-companion/1.0`. 60 checks/hour per IP; pauses to GitHub's reset. Firmware comes from the same release. |
-| [GitHub](https://github.com/lukeswitz/oui-spy-unified-blue/releases) releases | You tap **Check for update** or turn on **Check at launch** (Settings → About) | Nothing about you or your phone | UA `oui-spy-companion/1.0`. Downloads `release.json` and its signature, and the app file only when you tap **Install** or **Save to Downloads**. Off by default; no background checks. |
+| [GitHub](https://github.com/DannyTheVito/oui-spy-unified-blue/releases) releases | You tap **Check for update** or turn on **Check at launch** (Settings → About) | Nothing about you or your phone | UA `oui-spy-companion/1.0`. Downloads `release.json` and its signature, and the app file only when you tap **Install** or **Save to Downloads**. Off by default; no background checks. |
 | Signature sets: [Fieldwatch](https://github.com/OffGridPete/Fieldwatch), [Home Assistant](https://github.com/home-assistant/core), or a link you add | You turn a set on or tap **Update** (Settings → Detection & Alerts → Your Lists → Signature sets) | Nothing | UA `oui-spy-companion/1.0`. https only, 8 MB limit. No background checks. |
 | [Wireshark](https://www.wireshark.org/download/automated/data/) | You tap **Check for Update** (Settings → Data → Export → **OUI database**) | Nothing | Downloads Wireshark's MAC vendor list (`manuf.gz`). Limited to once every 7 days. UA `oui-spy-companion/1.0`. |
 | Assistant providers: [Anthropic](https://api.anthropic.com), [OpenAI](https://api.openai.com), [Google](https://generativelanguage.googleapis.com), or your own Ollama server | **Assistant** is on, you picked that provider and OK'd it, and you ask, look into a device, write a report or tap **Check** | Your question and what the model reads within the grants (device names and MACs, alerts and so on; positions only with Location); the API key in a header | No background requests. Keys stay in secure storage. Ollama requests go only to the address you set. |

@@ -599,8 +599,8 @@ class _DeviceConfigScreenState extends ConsumerState<DeviceConfigScreen> {
         ConfigActionRow(
           icon: Icons.code,
           label: 'Source Code',
-          subtitle: 'github.com/lukeswitz/oui-spy-unified-blue',
-          onTap: () => _launchUrl('https://github.com/lukeswitz/oui-spy-unified-blue'),
+          subtitle: 'github.com/DannyTheVito/oui-spy-unified-blue',
+          onTap: () => _launchUrl('https://github.com/DannyTheVito/oui-spy-unified-blue'),
           trailing: Icon(Icons.open_in_new, size: 14, color: t.textDim),
         ),
         ConfigActionRow(

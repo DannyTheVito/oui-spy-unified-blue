@@ -12,7 +12,7 @@ This is a small update. Here's what’s new:
 > [!IMPORTANT]
 > App and FW need to be updated to v0.7.1:
 > - The ESP32-S3 USB fix and node GPS need the new firmware.
-> - The app's USB fix works with any firmware. Update from SETTINGS → Node → **Firmware**, or with the [web flasher](https://lukeswitz.github.io/oui-spy-unified-blue/).
+> - The app's USB fix works with any firmware. Update from SETTINGS → Node → **Firmware**, or with the [web flasher](https://dannythevito.github.io/oui-spy-unified-blue/).
 
 ### USB boards
 
