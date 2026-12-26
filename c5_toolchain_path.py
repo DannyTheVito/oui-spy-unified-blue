@@ -14,7 +14,7 @@ candidates = [
     os.path.expanduser("~/.platformio/packages/toolchain-riscv32-esp/bin"),
 ]
 for path in candidates:
-    if os.path.isfile(os.path.join(path, "riscv32-esp-elf-g++")):
+    if any(os.path.isfile(os.path.join(path, "riscv32-esp-elf-g++" + ext)) for ext in ("", ".exe")):
         env.PrependENVPath("PATH", path)
         print("[c5] toolchain PATH += %s" % path)
         break
