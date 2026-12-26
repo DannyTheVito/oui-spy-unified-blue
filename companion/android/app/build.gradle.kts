@@ -36,7 +36,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.rootdowndigital.ouispy"
+        applicationId = "io.github.dannythevito.ouispy"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
