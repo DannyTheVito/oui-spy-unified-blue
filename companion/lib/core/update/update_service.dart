@@ -56,7 +56,6 @@ class UpdateService {
         _channel = channel ?? const MethodChannel('oui_spy/app_update'),
         _reveal = reveal ?? _revealInFinder;
 
-  static const String testFlightUrl = 'https://testflight.apple.com/join/5RCKgnJ2';
   static const String _userAgent = 'oui-spy-companion/1.0';
   static const String _downloadPrefix =
       'https://github.com/${OtaService.githubOwner}/${OtaService.githubRepo}/releases/download/';
@@ -123,7 +122,7 @@ class UpdateService {
       throw ReleaseRefused('refused: ${manifest.version} is older than this app ($current)');
     }
     final wanted = assetNameFor(target, tag);
-    if (wanted == null) return UpdateOffer(manifest: manifest, target: target, url: testFlightUrl);
+    if (wanted == null) return UpdateOffer(manifest: manifest, target: target);
     final file = manifest.files.where((f) => f.name == wanted).firstOrNull;
     if (file == null) {
       throw ReleaseRefused('refused: the signed release lists no $wanted');
@@ -136,7 +135,7 @@ class UpdateService {
   Future<File> download(UpdateOffer offer, {void Function(int received, int total)? onProgress}) async {
     final file = offer.file;
     final url = offer.url;
-    if (file == null || url == null) throw ReleaseRefused('this platform installs from TestFlight');
+    if (file == null || url == null) throw ReleaseRefused('this release has no build for this platform');
     final root = await _tempDir();
     final dir = Directory(p.join(root.path, 'updates'));
     if (await dir.exists()) await dir.delete(recursive: true);

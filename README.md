@@ -3,7 +3,6 @@
 <div align="center">
 
 [![Release](https://img.shields.io/github/v/tag/DannyTheVito/oui-spy-unified-blue?sort=semver&label=pre-release&color=green)](https://github.com/DannyTheVito/oui-spy-unified-blue/releases)
-[![TestFlight](https://img.shields.io/badge/TestFlight-Join-blue.svg?logo=apple)](https://testflight.apple.com/join/5RCKgnJ2)
 ![Platforms](https://img.shields.io/badge/iOS%20%7C%20macOS%20%7C%20Android%20%7C%20Linux-1BA1E2)
 ![Firmware](https://img.shields.io/badge/firmware-ESP32-ff6600)
 
@@ -132,8 +131,8 @@ The app, and for full detection at least one ESP32 board.
 1. **Flash a board** from the [web flasher](https://dannythevito.github.io/oui-spy-unified-blue/) in Chrome or Edge.
    - Pick your board's **(node)** entry.
    - In a mesh, pick **(manager)** for the one board your phone connects to.
-2. **Install the app:** [Android / macOS](https://github.com/DannyTheVito/oui-spy-unified-blue/releases/latest) or [iOS / macOS TestFlight](https://testflight.apple.com/join/5RCKgnJ2).
-   - The macOS release zip isn't notarized, so Gatekeeper blocks its first launch. TestFlight builds are notarized.
+2. **Install the app:** [Android / macOS](https://github.com/DannyTheVito/oui-spy-unified-blue/releases/latest). For iPhone, [build it from source](#build).
+   - The macOS release zip isn't notarized, so Gatekeeper blocks its first launch.
 3. **Open the app** and grant each permission.
 4. **Connect your hardware** (below).
 
@@ -1007,7 +1006,7 @@ Settings → About → **Check for update**. **Check at launch** is off by defau
 - Only signed releases install. The file's SHA-256 is checked.
 - Android: **Install** opens the system installer.
 - macOS: **Save to Downloads**, then replace the app.
-- iOS: update through TestFlight.
+- iOS: no published build. Rebuild from source to update.
 - Maintainers: `python3 sign_ota.py release <apk> <macos zip>` signs, `python3 sign_ota.py verify-release <folder>` checks.
 
 ### Firmware updates

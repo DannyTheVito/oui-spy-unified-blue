@@ -371,25 +371,14 @@ class _AppUpdateSection extends ConsumerWidget {
         ),
         if (offer != null && s.phase != UpdatePhase.upToDate)
           ConfigActionRow(
-            icon: offer.target == UpdateTarget.ios ? Icons.open_in_new : Icons.download,
+            icon: offer.file == null ? Icons.info_outline : Icons.download,
             label: switch (offer.target) {
               UpdateTarget.android => 'Install version ${offer.version}',
               UpdateTarget.macos => 'Save version ${offer.version} to Downloads',
-              _ => 'Open TestFlight for version ${offer.version}',
+              _ => 'Version ${offer.version} is out',
             },
-            subtitle: offer.target == UpdateTarget.ios ? 'Copies the TestFlight link' : null,
-            onTap: !canAct
-                ? null
-                : offer.target == UpdateTarget.ios
-                    ? () async {
-                        await Clipboard.setData(const ClipboardData(text: UpdateService.testFlightUrl));
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Link copied to clipboard')),
-                          );
-                        }
-                      }
-                    : controller.install,
+            subtitle: offer.file == null ? 'No build for this platform. Build it from source.' : null,
+            onTap: canAct && offer.file != null ? controller.install : null,
             trailing: s.phase == UpdatePhase.downloading
                 ? SizedBox(
                     width: 16,

@@ -290,11 +290,11 @@ void main() {
       await expectLater(service().check(current), throwsA(isA<ReleaseRefused>()));
     });
 
-    test('iOS gets the TestFlight link and no file', () async {
+    test('iOS gets no file and no link', () async {
       publishGood();
       final offer = await service(target: UpdateTarget.ios).check(current);
       expect(offer!.file, isNull);
-      expect(offer.url, UpdateService.testFlightUrl);
+      expect(offer.url, isNull);
     });
 
     test('downloads a file that matches its signed size and sha256', () async {
@@ -302,7 +302,7 @@ void main() {
       final svc = service();
       final file = await svc.download((await svc.check(current))!);
       expect(file.readAsBytesSync(), _apk);
-      expect(file.path.endsWith('/updates/oui-spy-v9.9.9.apk'), isTrue);
+      expect(file.uri.path.endsWith('/updates/oui-spy-v9.9.9.apk'), isTrue);
       expect(Directory('${tmp.path}/updates').listSync().length, 1);
     });
 
