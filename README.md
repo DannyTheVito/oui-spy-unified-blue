@@ -1,3 +1,5 @@
+> **Unofficial continuation.** This project continues [Luke Switzer's](https://github.com/lukeswitz) OUI-Spy Unified Blue, whose original repository is no longer online. It is based on [colonelpanichacks' OUI-Spy Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue). It is not affiliated with or endorsed by either author. Please report problems with this version here, not to them.
+
 <div align="center">
 
 [![Release](https://img.shields.io/github/v/tag/lukeswitz/oui-spy-unified-blue?sort=semver&label=pre-release&color=green)](https://github.com/lukeswitz/oui-spy-unified-blue/releases)
