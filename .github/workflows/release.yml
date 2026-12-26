@@ -114,6 +114,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # Attach the signed firmware and app by hand, with release.json and release.json.sig
+  # from sign_ota.py release, or the in-app update check refuses the release.
   release:
     name: Draft release notes
     if: startsWith(github.ref, 'refs/tags/v')
@@ -132,7 +134,9 @@ jobs:
         id: notes
         run: |
           PREV=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
-          echo "prev=${PREV}" >> "$GITHUB_OUTPUT"
+          if [ -n "$PREV" ]; then
+            echo "compare=**Full Changelog**: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${PREV}...${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
           {
             echo 'changelog<<RELEASE_NOTES_EOF'
             tail -n +3 notes/RELEASE_NOTES.md
@@ -174,8 +178,6 @@ jobs:
 
             ### Companion App
 
-            Signed firmware and app builds are attached to this release by hand. Attach `release.json` and `release.json.sig` from `python3 sign_ota.py release` too, or the in-app update check refuses this release.
-
             | Platform | File | Instructions |
             |----------|------|--------------|
             | **Android** | [oui-spy-${{ github.ref_name }}.apk](${{ github.server_url }}/${{ github.repository }}/releases/download/${{ github.ref_name }}/oui-spy-${{ github.ref_name }}.apk) | Download signed APK, tap to install. |
@@ -185,6 +187,6 @@ jobs:
             - Boards, manager: XIAO ESP32-S3 (recommended), ESP32-S3 N16R8 DevKitC, XIAO ESP32-C3, XIAO ESP32-C5, ESP32 WROOM
             - BLE-capable phone/computer
             - GPS/Location for wardriving
-            - The DeFlock layer is off by default. Turning it on sends the map viewport bounding box to a public Overpass mirror (overpass-api.de, falling back to overpass.private.coffee), which discloses the area you are looking at. Detections never leave the phone.
+            - The DeFlock layer is off by default. Turning it on sends the map viewport bounding box to a public Overpass mirror (overpass-api.de, falling back to overpass.private.coffee), which discloses the area you are looking at. It does not send your detections.
 
-            **Full Changelog**: ${{ github.server_url }}/${{ github.repository }}/compare/${{ steps.notes.outputs.prev }}...${{ github.ref_name }}
+            ${{ steps.notes.outputs.compare }}
